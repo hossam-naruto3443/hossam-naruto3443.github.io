@@ -149,9 +149,12 @@
   .icon-btn:hover{background:rgba(255,255,255,.14)}
   .icon-btn:active{transform:scale(.94)}
   .icon-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-  .lb-stage{flex:1;display:grid;place-items:center;padding:0 14px;min-height:0}
+  .lb-stage{flex:1;display:grid;place-items:center;padding:0 14px;min-height:0;overflow:hidden}
   .lb-img{
-    max-width:min(100%,1100px);max-height:100%;object-fit:contain;
+    max-width:min(100%,1100px);
+    max-height:calc(100vh - 200px);
+    max-height:calc(100dvh - 200px);
+    object-fit:contain;
     border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);
     opacity:0;transition:opacity .35s var(--ease);
   }
