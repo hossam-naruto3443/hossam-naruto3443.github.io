@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MUSE · Model Gallery · Editorial Portraits</title>
+<meta name="description" content="A curated gallery of editorial model portraits · women and men. Free stock photography from Pexels.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="MUSE · Model Gallery">
+<meta property="og:description" content="A curated gallery of editorial model portraits · women and men.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.pexels.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --bg-soft:#121214;
+    --line:rgba(255,255,255,.10);
+    --text:#f4f2ee;
+    --muted:#9c9891;
+    --accent:#c8a97e;
+    --radius:14px;
+    --ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    font-weight:400;line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:min(1440px,100% - 40px);margin-inline:auto}
+  @media (max-width:640px){.wrap{width:calc(100% - 28px)}}
+
+  /* ---------- header ---------- */
+  header{padding:56px 0 30px;border-bottom:1px solid var(--line)}
+  .brand{
+    font-family:'Playfair Display',Georgia,serif;
+    font-size:clamp(2.4rem,7vw,4.6rem);
+    line-height:.95;letter-spacing:.14em;margin:0;font-weight:400;
+    text-transform:uppercase;
+  }
+  .brand span{color:var(--accent)}
+  .head-row{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+  .tagline{margin:14px 0 0;color:var(--muted);font-size:.95rem;font-weight:300;letter-spacing:.02em}
+  .tagline b{color:var(--text);font-weight:500}
+  .ar{margin:6px 0 0;color:var(--muted);font-size:.85rem;letter-spacing:.06em;direction:rtl}
+  .counter{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-bottom:8px}
+  .counter b{color:var(--accent);font-weight:500}
+
+  /* ---------- filters ---------- */
+  .bar{
+    position:sticky;top:0;z-index:20;
+    background:rgba(11,11,12,.82);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .bar-inner{display:flex;align-items:center;gap:10px;padding:14px 0;overflow-x:auto;scrollbar-width:none}
+  .bar-inner::-webkit-scrollbar{display:none}
+  .chip{
+    appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);
+    font:inherit;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;
+    padding:9px 18px;border-radius:999px;cursor:pointer;white-space:nowrap;
+    transition:color .25s var(--ease),border-color .25s var(--ease),background .25s var(--ease),transform .25s var(--ease);
+  }
+  .chip:hover{color:var(--text);border-color:rgba(255,255,255,.28)}
+  .chip[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#0b0b0c}
+  .chip:active{transform:scale(.97)}
+  .chip .n{opacity:.55;margin-left:7px;font-size:.72rem;letter-spacing:.06em}
+  .spacer{flex:1}
+  .hint{color:var(--muted);font-size:.74rem;letter-spacing:.08em;white-space:nowrap;display:none}
+  @media (min-width:760px){.hint{display:block}}
+
+  /* ---------- grid ---------- */
+  main{padding:26px 0 0}
+  .grid{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(2,1fr);
+  }
+  @media (min-width:640px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+  @media (min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+  @media (min-width:1280px){.grid{grid-template-columns:repeat(5,1fr)}}
+
+  .card{
+    position:relative;display:block;width:100%;padding:0;border:0;background:var(--bg-soft);
+    border-radius:var(--radius);overflow:hidden;cursor:zoom-in;
+    aspect-ratio:3/4;
+    opacity:0;transform:translateY(14px);
+    transition:opacity .7s var(--ease),transform .7s var(--ease),box-shadow .4s var(--ease);
+    box-shadow:0 1px 0 rgba(255,255,255,.04);
+  }
+  .card.in{opacity:1;transform:none}
+  .card img{
+    width:100%;height:100%;object-fit:cover;
+    transition:transform .9s var(--ease),filter .5s var(--ease);
+    filter:saturate(.94);
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(0,0,0,.72) 0%,rgba(0,0,0,.18) 38%,rgba(0,0,0,0) 62%);
+    opacity:.85;transition:opacity .4s var(--ease);
+  }
+  .card:hover img,.card:focus-visible img{transform:scale(1.045);filter:saturate(1.04)}
+  .card:hover::after{opacity:1}
+  .card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .card .meta{
+    position:absolute;left:0;right:0;bottom:0;z-index:2;
+    padding:14px 16px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    text-align:left;
+  }
+  .card .label{
+    font-family:'Playfair Display',Georgia,serif;font-size:.98rem;letter-spacing:.02em;
+    color:#fff;opacity:.96;transform:translateY(2px);transition:transform .4s var(--ease);
+  }
+  .card .cat{
+    font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.62);
+    white-space:nowrap;
+  }
+  .card:hover .label{transform:none}
+  .card.hide{display:none}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:64px;padding:30px 0 46px;border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}
+  footer .frow{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+  footer a{color:var(--text);text-decoration:none;border-bottom:1px solid rgba(200,169,126,.5);padding-bottom:1px}
+  footer a:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- lightbox ---------- */
+  .lb{
+    position:fixed;inset:0;z-index:60;display:none;
+    background:rgba(6,6,7,.96);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .lb.open{display:flex;flex-direction:column}
+  .lb-top{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;gap:16px}
+  .lb-count{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+  .lb-count b{color:var(--text);font-weight:500}
+  .lb-actions{display:flex;align-items:center;gap:10px}
+  .icon-btn{
+    appearance:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--text);
+    width:40px;height:40px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+    transition:background .25s var(--ease),transform .25s var(--ease);
+  }
+  .icon-btn:hover{background:rgba(255,255,255,.14)}
+  .icon-btn:active{transform:scale(.94)}
+  .icon-btn svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .lb-stage{flex:1;display:grid;place-items:center;padding:0 14px;min-height:0}
+  .lb-img{
+    max-width:min(100%,1100px);max-height:100%;object-fit:contain;
+    border-radius:8px;box-shadow:0 30px 80px rgba(0,0,0,.6);
+    opacity:0;transition:opacity .35s var(--ease);
+  }
+  .lb-img.ready{opacity:1}
+  .lb-bottom{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px 22px;flex-wrap:wrap}
+  .lb-title{font-family:'Playfair Display',Georgia,serif;font-size:1.05rem;margin:0}
+  .lb-sub{color:var(--muted);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;margin-top:4px}
+  .lb-link{font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .lb-link:hover{color:var(--accent);border-color:var(--accent)}
+  .nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3}
+  .nav-prev{left:14px}
+  .nav-next{right:14px}
+  @media (max-width:640px){
+    .nav-btn{top:auto;bottom:96px;transform:none}
+    .lb-bottom{padding-bottom:18px}
+  }
+  body.lb-open{overflow:hidden}
+  @media (prefers-reduced-motion:reduce){
+    .card,.card img,.lb-img{transition:none!important}
+    .card{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div>
+      <h1 class="brand">M<span>U</span>SE</h1>
+      <p class="tagline">Editorial portraits · <b>women</b> &amp; <b>men</b>, curated in one place.</p>
+      <p class="ar">جاليري مودلز · بنات وشباب</p>
+    </div>
+    <div class="counter"><b id="count">39</b> portraits</div>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="wrap bar-inner" role="toolbar" aria-label="Filter by category">
+    <button class="chip" data-filter="all" aria-pressed="true">All<span class="n" id="n-all">39</span></button>
+    <button class="chip" data-filter="women" aria-pressed="false">Women<span class="n" id="n-women">0</span></button>
+    <button class="chip" data-filter="men" aria-pressed="false">Men<span class="n" id="n-men">0</span></button>
+    <div class="spacer"></div>
+    <span class="hint">Click any photo to open · ← → to browse</span>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="grid" id="grid">
+<button class="card" data-cat="women" data-id="11713384" data-title="Studio Seated" aria-label="Open Studio Seated">
+  <img src="https://images.pexels.com/photos/11713384/pexels-photo-11713384.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/11713384/pexels-photo-11713384.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/11713384/pexels-photo-11713384.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/11713384/pexels-photo-11713384.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Studio Seated</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="10500054" data-title="Profile in Monochrome" aria-label="Open Profile in Monochrome">
+  <img src="https://images.pexels.com/photos/10500054/pexels-photo-10500054.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/10500054/pexels-photo-10500054.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10500054/pexels-photo-10500054.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/10500054/pexels-photo-10500054.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Profile in Monochrome</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="12954616" data-title="Low Key Portrait" aria-label="Open Low Key Portrait">
+  <img src="https://images.pexels.com/photos/12954616/pexels-photo-12954616.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/12954616/pexels-photo-12954616.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/12954616/pexels-photo-12954616.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/12954616/pexels-photo-12954616.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Low Key Portrait</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="10548352" data-title="Black Tee" aria-label="Open Black Tee">
+  <img src="https://images.pexels.com/photos/10548352/pexels-photo-10548352.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/10548352/pexels-photo-10548352.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/10548352/pexels-photo-10548352.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/10548352/pexels-photo-10548352.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Black Tee</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="13327309" data-title="Window Light" aria-label="Open Window Light">
+  <img src="https://images.pexels.com/photos/13327309/pexels-photo-13327309.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/13327309/pexels-photo-13327309.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/13327309/pexels-photo-13327309.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/13327309/pexels-photo-13327309.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Window Light</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="11883261" data-title="Gold Editorial" aria-label="Open Gold Editorial">
+  <img src="https://images.pexels.com/photos/11883261/pexels-photo-11883261.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/11883261/pexels-photo-11883261.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/11883261/pexels-photo-11883261.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/11883261/pexels-photo-11883261.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Gold Editorial</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="14257415" data-title="Close Portrait" aria-label="Open Close Portrait">
+  <img src="https://images.pexels.com/photos/14257415/pexels-photo-14257415.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/14257415/pexels-photo-14257415.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/14257415/pexels-photo-14257415.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/14257415/pexels-photo-14257415.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Close Portrait</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="14707868" data-title="Denim Jacket" aria-label="Open Denim Jacket">
+  <img src="https://images.pexels.com/photos/14707868/pexels-photo-14707868.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/14707868/pexels-photo-14707868.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/14707868/pexels-photo-14707868.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/14707868/pexels-photo-14707868.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Denim Jacket</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="14677599" data-title="Monochrome Editorial" aria-label="Open Monochrome Editorial">
+  <img src="https://images.pexels.com/photos/14677599/pexels-photo-14677599.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/14677599/pexels-photo-14677599.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/14677599/pexels-photo-14677599.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/14677599/pexels-photo-14677599.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Monochrome Editorial</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="1484576" data-title="Dark Coat" aria-label="Open Dark Coat">
+  <img src="https://images.pexels.com/photos/1484576/pexels-photo-1484576.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/1484576/pexels-photo-1484576.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/1484576/pexels-photo-1484576.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/1484576/pexels-photo-1484576.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Dark Coat</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="16534348" data-title="Warm Light" aria-label="Open Warm Light">
+  <img src="https://images.pexels.com/photos/16534348/pexels-photo-16534348.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/16534348/pexels-photo-16534348.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/16534348/pexels-photo-16534348.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/16534348/pexels-photo-16534348.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Warm Light</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="18036897" data-title="Pattern Shirt" aria-label="Open Pattern Shirt">
+  <img src="https://images.pexels.com/photos/18036897/pexels-photo-18036897.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/18036897/pexels-photo-18036897.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/18036897/pexels-photo-18036897.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/18036897/pexels-photo-18036897.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Pattern Shirt</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="30349926" data-title="Cafe Story" aria-label="Open Cafe Story">
+  <img src="https://images.pexels.com/photos/30349926/pexels-photo-30349926.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/30349926/pexels-photo-30349926.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/30349926/pexels-photo-30349926.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/30349926/pexels-photo-30349926.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Cafe Story</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="29204802" data-title="Monochrome Denim" aria-label="Open Monochrome Denim">
+  <img src="https://images.pexels.com/photos/29204802/pexels-photo-29204802.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/29204802/pexels-photo-29204802.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/29204802/pexels-photo-29204802.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/29204802/pexels-photo-29204802.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Monochrome Denim</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="30609905" data-title="White Shirt Studio" aria-label="Open White Shirt Studio">
+  <img src="https://images.pexels.com/photos/30609905/pexels-photo-30609905.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/30609905/pexels-photo-30609905.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/30609905/pexels-photo-30609905.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/30609905/pexels-photo-30609905.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">White Shirt Studio</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="3608981" data-title="Seated Denim" aria-label="Open Seated Denim">
+  <img src="https://images.pexels.com/photos/3608981/pexels-photo-3608981.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/3608981/pexels-photo-3608981.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/3608981/pexels-photo-3608981.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/3608981/pexels-photo-3608981.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Seated Denim</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="31743090" data-title="Burgundy Editorial" aria-label="Open Burgundy Editorial">
+  <img src="https://images.pexels.com/photos/31743090/pexels-photo-31743090.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/31743090/pexels-photo-31743090.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/31743090/pexels-photo-31743090.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/31743090/pexels-photo-31743090.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Burgundy Editorial</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="39915457" data-title="Studio Stool" aria-label="Open Studio Stool">
+  <img src="https://images.pexels.com/photos/39915457/pexels-photo-39915457.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/39915457/pexels-photo-39915457.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/39915457/pexels-photo-39915457.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/39915457/pexels-photo-39915457.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Studio Stool</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="33821595" data-title="Leather Jacket" aria-label="Open Leather Jacket">
+  <img src="https://images.pexels.com/photos/33821595/pexels-photo-33821595.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/33821595/pexels-photo-33821595.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/33821595/pexels-photo-33821595.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/33821595/pexels-photo-33821595.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Leather Jacket</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="5496471" data-title="Beanie Portrait" aria-label="Open Beanie Portrait">
+  <img src="https://images.pexels.com/photos/5496471/pexels-photo-5496471.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/5496471/pexels-photo-5496471.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/5496471/pexels-photo-5496471.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/5496471/pexels-photo-5496471.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Beanie Portrait</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="36646353" data-title="Black Turtleneck" aria-label="Open Black Turtleneck">
+  <img src="https://images.pexels.com/photos/36646353/pexels-photo-36646353.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/36646353/pexels-photo-36646353.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/36646353/pexels-photo-36646353.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/36646353/pexels-photo-36646353.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Black Turtleneck</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="6211660" data-title="Beige Layers" aria-label="Open Beige Layers">
+  <img src="https://images.pexels.com/photos/6211660/pexels-photo-6211660.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/6211660/pexels-photo-6211660.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6211660/pexels-photo-6211660.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/6211660/pexels-photo-6211660.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Beige Layers</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="3851165" data-title="Monochrome Study" aria-label="Open Monochrome Study">
+  <img src="https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/3851165/pexels-photo-3851165.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Monochrome Study</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="6454667" data-title="Denim on Beige" aria-label="Open Denim on Beige">
+  <img src="https://images.pexels.com/photos/6454667/pexels-photo-6454667.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/6454667/pexels-photo-6454667.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6454667/pexels-photo-6454667.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/6454667/pexels-photo-6454667.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Denim on Beige</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="40765867" data-title="Candlelight" aria-label="Open Candlelight">
+  <img src="https://images.pexels.com/photos/40765867/pexels-photo-40765867.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/40765867/pexels-photo-40765867.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/40765867/pexels-photo-40765867.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/40765867/pexels-photo-40765867.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Candlelight</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="7148717" data-title="Quiet Monochrome" aria-label="Open Quiet Monochrome">
+  <img src="https://images.pexels.com/photos/7148717/pexels-photo-7148717.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/7148717/pexels-photo-7148717.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7148717/pexels-photo-7148717.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/7148717/pexels-photo-7148717.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Quiet Monochrome</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="5611592" data-title="Soft Smoke" aria-label="Open Soft Smoke">
+  <img src="https://images.pexels.com/photos/5611592/pexels-photo-5611592.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/5611592/pexels-photo-5611592.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/5611592/pexels-photo-5611592.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/5611592/pexels-photo-5611592.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Soft Smoke</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="7237028" data-title="Cream Tailoring" aria-label="Open Cream Tailoring">
+  <img src="https://images.pexels.com/photos/7237028/pexels-photo-7237028.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/7237028/pexels-photo-7237028.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7237028/pexels-photo-7237028.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/7237028/pexels-photo-7237028.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Cream Tailoring</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="5673958" data-title="Plaid Suit" aria-label="Open Plaid Suit">
+  <img src="https://images.pexels.com/photos/5673958/pexels-photo-5673958.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/5673958/pexels-photo-5673958.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/5673958/pexels-photo-5673958.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/5673958/pexels-photo-5673958.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Plaid Suit</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="8499124" data-title="White Shirt" aria-label="Open White Shirt">
+  <img src="https://images.pexels.com/photos/8499124/pexels-photo-8499124.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/8499124/pexels-photo-8499124.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8499124/pexels-photo-8499124.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8499124/pexels-photo-8499124.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">White Shirt</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="6053590" data-title="Shadow Portrait" aria-label="Open Shadow Portrait">
+  <img src="https://images.pexels.com/photos/6053590/pexels-photo-6053590.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/6053590/pexels-photo-6053590.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/6053590/pexels-photo-6053590.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/6053590/pexels-photo-6053590.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Shadow Portrait</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="8605800" data-title="Blazer Portrait" aria-label="Open Blazer Portrait">
+  <img src="https://images.pexels.com/photos/8605800/pexels-photo-8605800.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/8605800/pexels-photo-8605800.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8605800/pexels-photo-8605800.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8605800/pexels-photo-8605800.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Blazer Portrait</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="7691007" data-title="White Shirt" aria-label="Open White Shirt">
+  <img src="https://images.pexels.com/photos/7691007/pexels-photo-7691007.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/7691007/pexels-photo-7691007.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/7691007/pexels-photo-7691007.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/7691007/pexels-photo-7691007.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">White Shirt</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="men" data-id="9181434" data-title="Bald Portrait" aria-label="Open Bald Portrait">
+  <img src="https://images.pexels.com/photos/9181434/pexels-photo-9181434.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/9181434/pexels-photo-9181434.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/9181434/pexels-photo-9181434.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/9181434/pexels-photo-9181434.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Men model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Bald Portrait</span><span class="cat">Men</span></span>
+</button>
+<button class="card" data-cat="women" data-id="8600523" data-title="Blue Hour" aria-label="Open Blue Hour">
+  <img src="https://images.pexels.com/photos/8600523/pexels-photo-8600523.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/8600523/pexels-photo-8600523.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8600523/pexels-photo-8600523.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8600523/pexels-photo-8600523.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Blue Hour</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="women" data-id="8887635" data-title="Gown in Monochrome" aria-label="Open Gown in Monochrome">
+  <img src="https://images.pexels.com/photos/8887635/pexels-photo-8887635.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/8887635/pexels-photo-8887635.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8887635/pexels-photo-8887635.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8887635/pexels-photo-8887635.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Gown in Monochrome</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="women" data-id="8959569" data-title="Red Staircase" aria-label="Open Red Staircase">
+  <img src="https://images.pexels.com/photos/8959569/pexels-photo-8959569.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/8959569/pexels-photo-8959569.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/8959569/pexels-photo-8959569.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/8959569/pexels-photo-8959569.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Red Staircase</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="women" data-id="907670" data-title="Colour Story" aria-label="Open Colour Story">
+  <img src="https://images.pexels.com/photos/907670/pexels-photo-907670.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/907670/pexels-photo-907670.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/907670/pexels-photo-907670.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/907670/pexels-photo-907670.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Colour Story</span><span class="cat">Women</span></span>
+</button>
+<button class="card" data-cat="women" data-id="9136065" data-title="Tulle Gown" aria-label="Open Tulle Gown">
+  <img src="https://images.pexels.com/photos/9136065/pexels-photo-9136065.jpeg?auto=compress&cs=tinysrgb&w=600" srcset="https://images.pexels.com/photos/9136065/pexels-photo-9136065.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/9136065/pexels-photo-9136065.jpeg?auto=compress&cs=tinysrgb&w=900 900w, https://images.pexels.com/photos/9136065/pexels-photo-9136065.jpeg?auto=compress&cs=tinysrgb&w=1400 1400w" sizes="(max-width:640px) 46vw, (max-width:960px) 31vw, (max-width:1280px) 23vw, 18vw" alt="Women model portrait" loading="lazy" decoding="async" width="600" height="800">
+  <span class="meta"><span class="label">Tulle Gown</span><span class="cat">Women</span></span>
+</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap frow">
+    <span>MUSE · a free gallery, hosted on GitHub Pages.</span>
+    <span>Photography from <a href="https://www.pexels.com/license/" target="_blank" rel="noopener">Pexels</a> under the Pexels License. Each photo links to its original page.</span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top">
+    <span class="lb-count"><b id="lb-i">1</b> / <span id="lb-n">39</span></span>
+    <div class="lb-actions">
+      <a class="lb-link" id="lb-src" href="#" target="_blank" rel="noopener">Pexels</a>
+      <button class="icon-btn" id="lb-close" aria-label="Close">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="lb-stage">
+    <button class="icon-btn nav-btn nav-prev" id="lb-prev" aria-label="Previous">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <img class="lb-img" id="lb-img" alt="">
+    <button class="icon-btn nav-btn nav-next" id="lb-next" aria-label="Next">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+  <div class="lb-bottom">
+    <div>
+      <h2 class="lb-title" id="lb-title"></h2>
+      <div class="lb-sub" id="lb-cat"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var grid = document.getElementById('grid');
+  var countEl = document.getElementById('count');
+  var nAll = document.getElementById('n-all'), nW = document.getElementById('n-women'), nM = document.getElementById('n-men');
+  var total = cards.length;
+  nAll.textContent = total;
+
+  var women = cards.filter(function(c){return c.dataset.cat === 'women';}).length;
+  nW.textContent = women;
+  nM.textContent = total - women;
+  countEl.textContent = total;
+
+  /* reveal on scroll */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{rootMargin:'120px 0px'}) : null;
+  cards.forEach(function(c,i){
+    c.style.transitionDelay = ((i % 10) * 28) + 'ms';
+    if(io){ io.observe(c); } else { c.classList.add('in'); }
+  });
+
+  /* filters */
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var active = 'all';
+  function apply(f){
+    active = f;
+    chips.forEach(function(ch){ ch.setAttribute('aria-pressed', String(ch.dataset.filter === f)); });
+    cards.forEach(function(c){
+      var show = (f === 'all' || c.dataset.cat === f);
+      c.classList.toggle('hide', !show);
+      if(show){ c.classList.add('in'); }
+    });
+    syncLightboxList();
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){ apply(ch.dataset.filter); });
+  });
+
+  /* lightbox */
+  var lb = document.getElementById('lb');
+  var lbImg = document.getElementById('lb-img');
+  var lbI = document.getElementById('lb-i'), lbN = document.getElementById('lb-n');
+  var lbTitle = document.getElementById('lb-title'), lbCat = document.getElementById('lb-cat'), lbSrc = document.getElementById('lb-src');
+  var visible = cards.slice();
+  var idx = 0;
+
+  function syncLightboxList(){ visible = cards.filter(function(c){ return !c.classList.contains('hide'); }); }
+
+  function fullSrc(card){
+    var base = card.dataset.id;
+    return 'https://images.pexels.com/photos/' + base + '/pexels-photo-' + base + '.jpeg?auto=compress&cs=tinysrgb&w=1600';
+  }
+  function show(i){
+    if(!visible.length) return;
+    idx = (i + visible.length) % visible.length;
+    var card = visible[idx];
+    lbImg.classList.remove('ready');
+    var im = new Image();
+    im.onload = function(){ lbImg.src = im.src; lbImg.classList.add('ready'); };
+    im.src = fullSrc(card);
+    lbImg.alt = card.dataset.title;
+    lbI.textContent = idx + 1;
+    lbN.textContent = visible.length;
+    lbTitle.textContent = card.dataset.title;
+    lbCat.textContent = card.dataset.cat === 'women' ? 'Women · Editorial' : 'Men · Editorial';
+    lbSrc.href = 'https://www.pexels.com/photo/' + card.dataset.id + '/';
+    /* preload neighbours */
+    [idx+1, idx-1].forEach(function(k){
+      var c = visible[(k + visible.length) % visible.length];
+      if(c){ var p = new Image(); p.src = fullSrc(c); }
+    });
+  }
+  function open(card){
+    syncLightboxList();
+    var i = visible.indexOf(card);
+    lb.classList.add('open');
+    document.body.classList.add('lb-open');
+    show(i < 0 ? 0 : i);
+    document.getElementById('lb-close').focus();
+  }
+  function close(){
+    lb.classList.remove('open');
+    document.body.classList.remove('lb-open');
+    lbImg.removeAttribute('src');
+  }
+  cards.forEach(function(c){
+    c.addEventListener('click', function(){ open(c); });
+  });
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-prev').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
+  document.getElementById('lb-next').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.classList.contains('lb-stage')) close(); });
+  document.addEventListener('keydown', function(e){
+    if(!lb.classList.contains('open')) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowRight') show(idx+1);
+    if(e.key === 'ArrowLeft') show(idx-1);
+  });
+  /* swipe */
+  var x0 = null;
+  lb.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; }, {passive:true});
+  lb.addEventListener('touchend', function(e){
+    if(x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if(Math.abs(dx) > 55){ show(idx + (dx < 0 ? 1 : -1)); }
+    x0 = null;
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>
